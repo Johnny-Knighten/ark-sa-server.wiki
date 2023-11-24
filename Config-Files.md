@@ -1,14 +1,22 @@
-Configuration files are primarily used to adjust settings such as such as XP/Gathering/Taming rates and player stats. The config files are located in the `/ark-server/ShooterGame/Saved/Config/WindowsServer` directory inside the container and the primary file you will modify is `GameUserSettings.ini`.
+Configuration files are primarily used to adjust game settings such as such as XP/Gathering/Taming rates and player stats. The config files used by ARK SA are located in the `/ark-server/ShooterGame/Saved/Config/WindowsServer` directory inside the container. The primary file you will modify is `GameUserSettings.ini`.
 
-# Using Bind Mounts
+How you go about modifying these config files depends on how you want to handle your containers storage
 
-If you use a bind mount to attach to /ark-server, you can modify the config files directly on the host.
+# Container Storage Options
 
-**I recommend this approach for those not experienced with Docker. It will allow you to modify files directly with applications such as notepad.**
+Currently this project's container uses a single volume that will store all data that needs to persist. Specifically it has a volume assigned to the `/ark-server` directory inside the container.
 
-Bind mounts are when you mount a directory from your host and map it to a directory inside of the container. From a Windows perspective, this is like picking a folder on your computer to store you server data and mapping that folder into the container.
+Here are a few options for handling the volume.
 
-Below is an example of using a bind mount with docker run. This is mapping the `C:\Users\johnny\ark-data ` folder to the containers /ark-server directory:
+## Using Bind Mounts
+
+Bind mounts allow you to map a directory on your system to a directory inside the container. For Windows users think mapping a folder (`C:\Users\user\server_files\ark_sa`) that will hold the data inside the `/ark-server` directory inside the container. For Linux users think mapping a directory (`/home/user/ark-sa`) that will hold the data inside the `/ark-server` directory inside the container.
+
+The primary advantage to this method is you can directly modify files using your systems normal OS and applications.
+
+**I recommend this approach for those not experienced with Docker.**
+
+Below is an example of using a bind mount with docker run. This is mapping the `C:\Users\johnny\ark-data` folder to the containers `/ark-server` directory:
 
 ```bash
 $ docker run -d \
@@ -32,18 +40,39 @@ services:
 ```
 ## Using Docker Volumes
 
-When using Docker Volumes you have a few options:
-* If using Docker Desktop
-  * You can use the Docker Desktop UI to manage the volume
-    * Find the container then go to the files section and modify files from there (right click Edit File)
-* If using Bash/Powershell
-  * You will need to copy the config files out of the volume, make your changes, and then copy them back in (will not show an example of this)
-  * Another alternative for docker volume usage is to open a bash shell in the container while it is running, install a text editor (current builds don't have them preinstalled), modify the files from there, and then restart the container.
+Docker volumes are storage units that are managed by Docker itself. Volumes are given an unique name and persist between restarts of a container. Although the data inside volumes are still stored in your host's file system, you do not directly modify the files like you would in a bind mount.
 
-Here is an example of installing nano in the container and modifying the config file as it runs:
+When using Docker Volumes you have a few options to modify the data they contain:
+* Docker Desktop Options
+  * You can use the Docker Desktop UI to manage the volume
+    * Use the Volumes menu to find your container's volume then modify the files
+    * Use the Container menu top find your container then go to the files section and modify the files 
+* Bash/Powershell Options
+  * Use [`docker cp`](https://docs.docker.com/engine/reference/commandline/cp/) to move files to and from your host and then to the container
+  * Create an interactive shell then install a text editor inside the container, modify the files from inside, and then restart the container
+
+### Example of Using `docker cp` To Edit Configs
+
+This is written in terms of using bash. Your game server container needs to be running to perform this; `docker cp` cannot attach directly to a volume but rather a container with the volume mounted.
 
 ```bash
-# Open a bash shell in the container (below assumes a single docker container for ARK SA is running) otherwise use `docker ps` to get the container id
+# Find your container's id or name
+$ docker ps -q --filter "ancestor=ark-sa-server"
+
+# Copy the file out of the container to your current directory
+$ docker cp <container_name/id>:/ark-server/server/ShooterGame/Saved/Config/WindowsServer/GameUserSettings.ini .
+
+# Modify the config and then copy it back into the container 
+$ docker cp GameUserSettings.ini <container_name/id>:/ark-server/server/ShooterGame/Saved/Config/WindowsServer/GameUserSettings.ini
+
+# Now restart the container
+$ docker restart $(docker ps -q --filter "ancestor=ark-sa-server")
+```
+
+### Example of Editing Configs With Interactive Shell
+
+```bash
+# Opens a bash shell in the container (below assumes a single docker container for ARK SA is running) otherwise use `docker ps` to get the container id
 $ docker exec -it $(docker ps -q --filter "ancestor=ark-sa-server") bash
 
 # Now your inside the container
@@ -57,7 +86,7 @@ $ docker restart $(docker ps -q --filter "ancestor=ark-sa-server")
 
 ## Finding Config Settings You Want To Change
 
-An easy way to find what config files you want to modify/set is to start a single player ARK SA game and configure it as you would want your dedicated server to be setup. Then go to `PATH_TO_STEAM\Steam\steamapps\common\ARK Survival Ascended\ShooterGame\Saved\Config\Windows` and take a look through the .ini files in that directory. The main file of interest will be `GameUserSettings.ini`. You can also look at the other .ini files to see what other settings are available to you. Then either copy entire ini files into your server config folder or just copy the specific settings you want to change.
+An easy way to find what config files you want to modify/set is to start a single player ARK SA game and configure it as you would want your dedicated server to be setup. Then go to `PATH_TO_STEAM\Steam\steamapps\common\ARK Survival Ascended\ShooterGame\Saved\Config\Windows` and take a look through the .ini files in that directory. The main file of interest will be `GameUserSettings.ini`. You can also look at the other .ini files to see what other settings that are available to you. Then either copy entire ini files into your server config folder or just copy the specific settings you want to change.
 
 Note - Some of the environment variable settings will also be copied into the config files, such as the server name and passwords. If you manually change these fields in the config file, make sure to also update the environment variables to match otherwise you may experience issues.
 
