@@ -1,5 +1,4 @@
 * Core Features
-  * Automated Server Backups
   * Windows Container (Paused See [Windows Container](#windows-container-paused) Below)
   * Linux Container Running Linux Server (if ever released)
 * Additional Features
