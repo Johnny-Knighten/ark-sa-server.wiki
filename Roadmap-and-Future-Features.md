@@ -1,6 +1,7 @@
 * Core Features
   * Windows Container (Paused See [Windows Container](#windows-container-paused) Below)
   * Linux Container Running Linux Server (if ever released)
+  * Create a version of the container based on a Debian slim image
 * Additional Features
   * CLI Tool For Simple Server Management via RCON
   * Event Hooks To Allow For Custom Scripts Execution On Server Events
