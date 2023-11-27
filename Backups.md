@@ -59,6 +59,25 @@ $ docker compose down -t 600
 
 ## Using Supervisorctl On A Running Container
 
+This assumes that the ARK SA server container is still running.
+
+Start by finding your container ID, then open an interactive bash shell inside the container. Execute the required `supervisorctl` commands to stop the server, then launch the back up process that will also restart the server.
+
+```bash
+$ docker ps
+
+$ docker exec -it CONTAINER_ID bash
+
+$ supervisorctl stop ark-sa-server
+$ supervisorctl start ark-sa-backup-and-restart
+```
+
+Then you will use docker cp to copy the backups to your current working directory.
+
+```bash
+$ docker cp CONTAINER_ID:/ark-server/backups $(pwd)
+```
+
 ## Using a Helper Container
 
 ## Using a Bind Mount
