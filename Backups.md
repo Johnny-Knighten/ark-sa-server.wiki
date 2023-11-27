@@ -55,13 +55,13 @@ $ docker compose up -d
 $ docker compose down -t 600
 ```
 
-# Manual Backup
+# Manual Backup and Extraction To Your System
 
-## Using Supervisorctl On A Running Container
+## Using `Supervisorctl` and `docker cp` 
 
-This assumes that the ARK SA server container is still running.
+This assumes that the ARK SA server container is still running or stopped, you will need to be able to get your container's ID.
 
-Start by finding your container ID, then open an interactive bash shell inside the container. Execute the required `supervisorctl` commands to stop the server, then launch the back up process that will also restart the server.
+Start by finding your container's ID, then open an interactive bash shell inside the container. Execute the required `supervisorctl` commands to stop the server, then launch the back up process that will also restart the server.
 
 ```bash
 $ docker ps
@@ -71,16 +71,26 @@ $ docker exec -it CONTAINER_ID bash
 $ supervisorctl stop ark-sa-server
 $ supervisorctl start ark-sa-backup-and-restart
 ```
+**The above steps can be skipped if you already have a backup in the `/ark-server/backups` directory that you want.**
 
 Then you will use docker cp to copy the backups to your current working directory.
 
 ```bash
 $ docker cp CONTAINER_ID:/ark-server/backups $(pwd)
 ```
+If you only want to extract a single specific backup:
 
-## Using a Helper Container
+```bash
+$ docker cp CONTAINER_ID:/ark-server/backups/ark-sa-server-DATETIME.tar.gz $(pwd)
+```
 
 ## Using a Bind Mount
+
+If you are using bind mounts you have a lot of flexibility since you have all the tools of your host system at your disposal.
+
+To make your own backup, simply copy the files `/ark-server/server/ShooterGame/Saved` (where ever you bind mounted `/ark-server/server`) and place them where you want them. Then its up to you if you want to compress them.
+
+For extracting the backups stored in `/ark-server/backups`, just copy them right out of your bind mount.
 
 # Restoring Backups
 
