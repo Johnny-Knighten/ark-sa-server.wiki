@@ -6,7 +6,7 @@ This container image has a few options for automatically backing up your server 
 * When Scheduled Restarts Occurs
   * Set `ARK_BACKUP_ON_SCHEDULED_RESTART=True`
 * Before A Scheduled Update
-  * Set `ARK_BACKUP_BEFORE_UPDATE=True'
+  * Set `ARK_BACKUP_BEFORE_UPDATE=True`
 * On A Schedule
   * Set `ARK_SCHEDULED_BACKUP=True`
   * Set the CRON Using `ARK_BACKUP_CRON=0 6 * * *`
