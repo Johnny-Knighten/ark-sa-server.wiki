@@ -1,12 +1,17 @@
 # Automated Backups
 
 This container image has a few options for automatically backing up your server data:
-* Backup On Container Stop
+* On Container Stop
   * Set `ARK_BACKUP_ON_STOP=True`
-* Backup When Scheduled Restarts Happen
-* Backup On A Schedule
+* When Scheduled Restarts Occurs
+  * Set `ARK_BACKUP_ON_SCHEDULED_RESTART=True`
+* Before A Scheduled Update
+  * Set `ARK_BACKUP_BEFORE_UPDATE=True'
+* On A Schedule
+  * Set `ARK_SCHEDULED_BACKUP=True`
+  * Set the CRON Using `ARK_BACKUP_CRON=0 6 * * *`
 
-The backups that are created are tar and gzipped by default, but can be zipped if you set `ARK_ZIP_BACKUPS=True`.
+The backups are compressed to `tar.gz` files by default, but `zip` can be used if you set `ARK_ZIP_BACKUPS=True`.
 
 ## Backup On Container Stop - Docker Timeout Considerations
 
