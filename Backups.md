@@ -96,8 +96,25 @@ For extracting the backups stored in `/ark-server/backups`, just copy them right
 
 ## Using Supervisorctl On A Running Container
 
-## Using a Helper Container
+Start by finding your container's ID, then open an interactive bash shell inside the container. Then you will: stop the server, delete current files in `/ark-server/server/ShooterGame/Saved`, extract the backup to `/ark-server/server/ShooterGame/Saved`, and finally restart the server.
 
+```bash
+$ docker ps
+
+$ docker exec -it CONTAINER_ID bash
+
+$ supervisorctl stop ark-sa-server
+
+$ rm -rf "${ARK_SERVER_DIR}/ShooterGame/Saved"/*
+
+# For tar.gz
+$ tar -xzf "${ARK_BACKUPS_DIR}/ark-sa-server-DATETIME.tar.gz" -C "${ARK_SERVER_DIR}/ShooterGame/Saved"
+
+# For zip
+$ unzip "${ARK_BACKUPS_DIR}/ark-sa-server-DATETIME.zip" -d "${ARK_SERVER_DIR}/ShooterGame/Saved"
+
+$ supervisorctl start ark-sa-server
+```
 
 ## Using Bind Mounts
 
