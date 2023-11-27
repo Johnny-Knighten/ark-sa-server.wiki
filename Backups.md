@@ -15,7 +15,7 @@ The backups are compressed to `tar.gz` files by default, but `zip` can be used i
 
 ## Backup On Container Stop - Docker Timeout Considerations
 
-By default once a docker image is stopped/killed it has 10 seconds before all remaining running process are force killed. The `ARK_BACKUP_ON_STOP` backup setting is designed in such a way that the backup process will always be one of the last processes running. As your server files grow so will the duration it takes to backup(and tar.gzip/zip) your files. Because of this, there is a non-trivial chance that your backup process may get stopped in the middle of performing a backup. To combat this, you will need to adjust the timeout settings of your `docker run/stop/compose` command.
+By default once a docker image is stopped/killed it has 10 seconds before all remaining running process are force killed. The `ARK_BACKUP_ON_STOP` backup setting is designed in such a way that the backup process will always be one of the last processes running. As your server files grow so will the duration it takes to backup(and tar.gz/zip) your files. Because of this, there is a non-trivial chance that your backup process may get stopped in the middle of performing a backup. To combat this, you will need to adjust the timeout settings of your `docker run/stop/compose` command.
 
 In general all of the internal process management settings allow a max wait time of 600 seconds. I suggest using 600 as your timeout in the upcoming examples.
 
