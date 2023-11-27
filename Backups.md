@@ -82,7 +82,7 @@ $ docker cp CONTAINER_ID:/ark-server/backups $(pwd)
 
 ## Using a Bind Mount
 
-# Resorting Backups
+# Restoring Backups
 
 ## Using Supervisorctl On A Running Container
 
