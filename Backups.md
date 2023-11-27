@@ -100,3 +100,17 @@ For extracting the backups stored in `/ark-server/backups`, just copy them right
 
 
 ## Using Bind Mounts
+
+Restoring files using bind mounts is the easiest method of restoring from one of your backups.
+
+1. Stop the ARK SA container
+    * `docker stop CONTAINERID`
+2. Find the backup you want to restore
+    * Should being in the directory you bind mounted to `/ark-server/backups`
+3. Extract the backup
+    * Unzip or Un tar.gz depending on your config
+4. Delete all files/folders contain inside `/ark-server/server/ShooterGame/Saved`
+    * Again this will be inside the directory you bind mounted to `/ark-server/server`
+5. Copy the files you extracted in step 3 to `/ark-server/server/ShooterGame/Saved`
+    * The backups container all folders in the path, you specifically want to copy the data from the backup `Saved` folder into your bind mounted `Saved` folder
+6. Restart your container
