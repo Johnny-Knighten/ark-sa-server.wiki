@@ -1,18 +1,27 @@
+# About
+
+Configuration files are primarily used to adjust game settings such as such as XP/Gathering/Taming rates and player stats. The config files used by ARK SA are located in the `/ark-server/server/ShooterGame/Saved/Config/WindowsServer` directory inside the container. The primary file you will modify is `GameUserSettings.ini`.
+
+This container offers two primary ways to mange your configurations files.
+
+* Managing The Config Files Themselves
+* Via Environment Variables
+
 # Managing The Config Files Directly
 
-Configuration files are primarily used to adjust game settings such as such as XP/Gathering/Taming rates and player stats. The config files used by ARK SA are located in the `/ark-server/ShooterGame/Saved/Config/WindowsServer` directory inside the container. The primary file you will modify is `GameUserSettings.ini`.
+When going this route you are responsible for creating/updating all config files yourself.
 
-How you go about modifying these config files depends on how you want to handle your containers storage
+How you go about modifying these config files depends on how you want to handle your containers storage(aka volumes and mounts).
 
 ## Container Storage Options
 
-Currently this project's container uses a single volume that will store all data that needs to persist. Specifically it has a volume assigned to the `/ark-server` directory inside the container.
+This container uses three different volumes, but the one where the config files are stored is the the `/ark-server/server` volume. All config files are stored in `/ark-server/server/ShooterGame/Saved/Config/WindowsServer`.
 
 Here are a few options for handling the volume.
 
 ### Using Bind Mounts
 
-Bind mounts allow you to map a directory on your system to a directory inside the container. For Windows users think mapping a folder (`C:\Users\user\server_files\ark_sa`) that will hold the data inside the `/ark-server` directory inside the container. For Linux users think mapping a directory (`/home/user/ark-sa`) that will hold the data inside the `/ark-server` directory inside the container.
+Bind mounts allow you to map a directory on your system to a directory inside the container. For Windows users think mapping a folder (`C:\Users\user\server_files\ark_sa\server`) that will hold the data inside the `/ark-server/server` directory inside the container. For Linux users think mapping a directory (`/home/user/ark-sa/server`) that will hold the data inside the `/ark-server/server` directory inside the container.
 
 The primary advantage to this method is you can directly modify files using your systems normal OS and applications.
 
@@ -23,7 +32,7 @@ Below is an example of using a bind mount with docker run. This is mapping the `
 ```bash
 $ docker run -d \
   ...
-  -v /mnt/c/Users/johnny/ark-data:/ark-server \
+  -v /mnt/c/Users/johnny/ark-data/server:/ark-server/server \
   ...
 ```
 
@@ -37,7 +46,7 @@ services:
     image: johnnyknighten/ark-sa-server:latest
     ...
     volumes:
-      - '/mnt/c/Users/johnny/ark-data:/ark-server'
+      - '/mnt/c/Users/johnny/ark-data/server:/ark-server/server'
     ...
 ```
 ### Using Docker Volumes
