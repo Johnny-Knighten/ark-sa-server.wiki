@@ -137,7 +137,7 @@ Creates
 
 ```ini
 #Test.ini
-[Test Section]
+[Test_Section]
 Var = Value
 ```
 
