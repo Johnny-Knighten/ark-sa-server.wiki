@@ -109,8 +109,9 @@ You can manage your server's config files via environment variables. In the curr
 
 The general environment variable template looks like this: `CONFIG_<config_file>_<section>_<variable>=<value>`. In `<config_file>` you do not need to specify the extension, all config files generated will be `.ini` files. The `<section>` part of the variable is the most complicated to setup, because sometimes sections will contains special characters like slashes and dots. In these cases you will need to replace the special characters (right now only `/` and `.` are supported) with special tokens. Specifically, `/` should be replaced with `_SLASH_` and `.` should be replaced with `_DOT_`. For example, if you wanted to set a variable in the `[/Script/Engine.GameUserSettings]` section, use this in the section section of the environment variable name: `_SLASH_Script_SLASH_Engine_DOT_GameUserSettings_`. Finally, the `<variable>` part of the variable is the name of the variable in the config file and the `<value>`  is the value you want to set the variable to.
 
-## Example
+## Examples
 
+### Example 1
 This example is for configuring the GameUserSettings.ini file. 
 ```ini
 # GameUserSettings.ini
@@ -124,6 +125,34 @@ The following environment variables would be used:
 
 ```bash
 CONFIG_GameUserSettings_SLASH_Script_SLASH_Engine_DOT_GameSession_MaxPlayers=70
+```
+
+### Example 2
+
+```bash
+CONFIG_Test_Test_Section_Var=Value
+```
+
+Creates
+
+```ini
+#Test.ini
+[Test Section]
+Var = Value
+```
+
+### Example 3
+
+```bash
+CONFIG_Test_Test_DOT_Section_Var=Test
+```
+
+Creates
+  
+```ini
+#Test.ini
+[Test.Section]
+Var = Test
 ```
 
 ## Implementation Notes/Limitations
