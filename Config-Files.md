@@ -7,6 +7,21 @@ This container offers two primary ways to mange your configurations files.
 * Managing The Config Files Themselves
 * Via Environment Variables
 
+# Mandatory Variables In `GameUserSettings.ini`
+
+There are a collection of environment variables that will always be used to update `GameUserSettings.ini`. These variables are essential variables that always need to be set for the server to behave as expected. If you supply a `GameUserSettings.ini` with values different that those specified in `GameUserSettings.ini` they will be overwritten.
+
+Those variables are:
+* `SERVER_NAME`
+* `SERVER_PASSWORD`
+* `ADMIN_PASSWORD`
+* `MAX_PLAYERS`
+* `ENABLE_PVE`
+* `ENABLE_RCON`
+* `RCON_PORT`
+
+**Note - If you are using environment variables to manage your config, the above variables will be overwritten if you supply the corresponding `CONFIG_` environment variable. For instance, `SERVER_NAME` would be overwritten with `CONFIG_GameUserSettings_SessionSettings_SessionName=` if it is defined in your container. For more info on configuring your server with environment variables see the [Managing Config Files Via Environment Variables](https://github.com/Johnny-Knighten/ark-sa-server/wiki/Config-Files#managing-config-files-via-environment-variables) section below.**
+
 # Managing The Config Files Directly
 
 When going this route you are responsible for creating/updating all config files yourself.
