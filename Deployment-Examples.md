@@ -8,7 +8,7 @@ This [guide](https://www.lifewire.com/how-to-port-forward-4163829) is a very hig
 
 There are too many different routers and firewall setups to provide a single guide for port forwarding. If you need help with port forwarding, I would recommend searching for a guide for your specific router and setup.
 
-**Make sure you understand the security implications of opening ports on your router and firewall. If you are unsure, I would recommend paying for server hosting instead of taking the risk. When opening ports there is always a chance you could end up exposing your computer to bad actors("hackers").**
+**Make sure you understand the security implications of opening ports on your router and firewall. If you are unsure, I would recommend paying for server hosting instead of taking the risk. When opening ports there is always a chance you could end up exposing your computer to bad actors ("hackers").**
 
 # Examples
 
