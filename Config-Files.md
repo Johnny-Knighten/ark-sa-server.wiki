@@ -4,14 +4,16 @@ Configuration files are primarily used to adjust game settings such as such as X
 
 This container offers two primary ways to mange your configurations files.
 
-* Managing The Config Files Themselves
+* Managing The Config Files Yourself
 * Via Environment Variables
 
-# Mandatory Variables In `GameUserSettings.ini`
+**Note - Environment variables are the first class citizen in terms of configuration. Configuration defined with environment variables will always overwrite any config file you manually supply to the container.**
 
-There are a collection of environment variables that will always be used to update `GameUserSettings.ini`. These variables are essential variables that always need to be set for the server to behave as expected. If you supply a `GameUserSettings.ini` with values different that those specified in `GameUserSettings.ini` they will be overwritten.
+## IMPORTANT - Special Configuration Environment Variables
 
-Those variables are:
+There are a set of environment variables that will always be used to update `GameUserSettings.ini`. These variables are essential for the server to behave as expected. If you supply a `GameUserSettings.ini` with values different than those specified in your environment variables they will be overwritten by the values of your environment variable. Always adjust these variables by changing the environment variables, it is not good enough to manually change them in the `GameUserSettings.ini` as they will always be overwritten.
+
+These required variables are:
 * `SERVER_NAME`
 * `SERVER_PASSWORD`
 * `ADMIN_PASSWORD`
@@ -20,7 +22,27 @@ Those variables are:
 * `ENABLE_RCON`
 * `RCON_PORT`
 
-**Note - If you are using environment variables to manage your config, the above variables will be overwritten if you supply the corresponding `CONFIG_` environment variable. For instance, `SERVER_NAME` would be overwritten with `CONFIG_GameUserSettings_SessionSettings_SessionName=` if it is defined in your container. For more info on configuring your server with environment variables see the [Managing Config Files Via Environment Variables](https://github.com/Johnny-Knighten/ark-sa-server/wiki/Config-Files#managing-config-files-via-environment-variables) section below.**
+### **Do Not Use Equivalent `CONFIG_` Variables To Control The Required Environment Variables**
+
+All of the variables listed about technically could be set using their matching `CONFIG_` based variable, **BUT DO NOT DO THIS**. The container converts the above variables into their respective `CONFIG_` during the container bootstrap. If you supply the the associated `CONFIG_` variable it will always be overwritten.
+
+
+Here is the required environment variables and their corresponding 
+* `SERVER_NAME`
+  * `CONFIG_GameUserSettings_SessionSettings_SessionName=`
+* `SERVER_PASSWORD`
+  * `CONFIG_GameUserSettings_ServerSettings_ServerPassword=`
+* `ADMIN_PASSWORD`
+  * `CONFIG_GameUserSettings_ServerSettings_ServerAdminPassword=`
+* `MAX_PLAYERS`
+  * `CONFIG_GameUserSettings_SLASH_Script_SLASH_Engine_DOT_GameSession_MaxPlayers=`
+* `ENABLE_PVE`
+  * `CONFIG_GameUserSettings_ServerSettings_ServerPVE=`
+* `ENABLE_RCON`
+  * `CONFIG_GameUserSettings_ServerSettings_RCONEnabled=`
+* `RCON_PORT`
+  * `CONFIG_GameUserSettings_ServerSettings_RCONPort=`
+
 
 # Managing The Config Files Directly
 
@@ -120,9 +142,16 @@ Note - Some of the environment variable settings will also be copied into the co
 
 You can manage your server's config files via environment variables. In the current implementation, any environment variable prefixed with `CONFIG_` will be used for config file generation. The data after the prefix will be used to specify the config file, the section, the variable, and then its value. You do not have to be exhaustive and define an environment variable for every single variable in the config file (unless you really do not use a single default value), the ARK SA dedicated server uses defaults for missing variables and will inject some of them directly into the `GameUserSettings.ini` file.
 
-**Note - Use exact spelling and exact capitalization for the config file, section, variable name, and value.**
-
 The general environment variable template looks like this: `CONFIG_<config_file>_<section>_<variable>=<value>`. In `<config_file>` you do not need to specify the extension, all config files generated will be `.ini` files. The `<section>` part of the variable is the most complicated to setup, because sometimes sections will contains special characters like slashes and dots. In these cases you will need to replace the special characters (right now only `/` and `.` are supported) with special tokens. Specifically, `/` should be replaced with `_SLASH_` and `.` should be replaced with `_DOT_`. For example, if you wanted to set a variable in the `[/Script/Engine.GameUserSettings]` section, use this in the section section of the environment variable name: `_SLASH_Script_SLASH_Engine_DOT_GameUserSettings_`. Finally, the `<variable>` part of the variable is the name of the variable in the config file and the `<value>`  is the value you want to set the variable to.
+
+## Some Things To Consider
+
+* Use exact spelling and exact capitalization for the config file, section, variable name, and value.
+* If you set a config via an `CONFIG_`, removing the `CONFIG_` doesn't delete it from the config file (at time of writing)
+  * If you remove the `CONFIG_` the old value will still be present in the config
+  * You need to do one of the following:
+    * Edit the config file manually and delete it, then on next server boot it will be update to the server default
+    * Keep the `CONFIG_` but set its value to the default value
 
 ## Examples
 
