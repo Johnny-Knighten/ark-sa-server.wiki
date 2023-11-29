@@ -13,7 +13,7 @@ This container offers two primary ways to mange your configurations files.
 
 There are a set of environment variables that will always be used to update `GameUserSettings.ini`. These variables are essential for the server to behave as expected. If you supply a `GameUserSettings.ini` with values different than those specified in your environment variables they will be overwritten by the values of your environment variable. Always adjust these variables by changing the environment variables, it is not good enough to manually change them in the `GameUserSettings.ini` as they will always be overwritten.
 
-These required variables are:
+These special variables are:
 * `SERVER_NAME`
 * `SERVER_PASSWORD`
 * `ADMIN_PASSWORD`
@@ -22,7 +22,7 @@ These required variables are:
 * `ENABLE_RCON`
 * `RCON_PORT`
 
-### **Do Not Use Equivalent `CONFIG_` Variables To Control The Required Environment Variables**
+### **Do Not Use Equivalent `CONFIG_` Variables To Control The Special Environment Variables**
 
 All of the variables listed about technically could be set using their matching `CONFIG_` based variable, **BUT DO NOT DO THIS**. The container converts the above variables into their respective `CONFIG_` during the container bootstrap. If you supply the the associated `CONFIG_` variable it will always be overwritten.
 
@@ -144,9 +144,12 @@ You can manage your server's config files via environment variables. In the curr
 
 The general environment variable template looks like this: `CONFIG_<config_file>_<section>_<variable>=<value>`. In `<config_file>` you do not need to specify the extension, all config files generated will be `.ini` files. The `<section>` part of the variable is the most complicated to setup, because sometimes sections will contains special characters like slashes and dots. In these cases you will need to replace the special characters (right now only `/` and `.` are supported) with special tokens. Specifically, `/` should be replaced with `_SLASH_` and `.` should be replaced with `_DOT_`. For example, if you wanted to set a variable in the `[/Script/Engine.GameUserSettings]` section, use this in the section section of the environment variable name: `_SLASH_Script_SLASH_Engine_DOT_GameUserSettings_`. Finally, the `<variable>` part of the variable is the name of the variable in the config file and the `<value>`  is the value you want to set the variable to.
 
-## Some Things To Consider
+## Things To Know/Do
 
 * Use exact spelling and exact capitalization for the config file, section, variable name, and value.
+* Changing the value of an `CONFIG_` will update the its target ConfigFile
+* If you change the Config File, Section, or Variable Name the original config entry will not be delete, but a new entry will be added
+  * Will require manual clean up of the uneedded old variables similar to the next bullet point
 * If you set a config via an `CONFIG_`, removing the `CONFIG_` doesn't delete it from the config file (at time of writing)
   * If you remove the `CONFIG_` the old value will still be present in the config
   * You need to do one of the following:
