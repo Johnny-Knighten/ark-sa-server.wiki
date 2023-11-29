@@ -11,4 +11,6 @@ If you want to test with a different version of GE's proton build, do this:
 $ docker  build --build-arg PROTON_GE_VER=<VERSION> -t johnnyknighten/ark-sa-server:<TAG-NAME> .
 ```
 
-You can go to GE's proton [release page](https://github.com/GloriousEggroll/wine-ge-custom/releases) to see what versions are available. The expect version value looks like this: `GE-Proton#-#`.
+You can go to GE's proton [release page](https://github.com/GloriousEggroll/wine-ge-custom/releases) to see what versions are available. 
+
+The expected version value looks like this: `GE-Proton#-#`.
