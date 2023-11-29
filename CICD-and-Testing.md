@@ -18,13 +18,13 @@ If you make any modifications to our CICD pipeline please verify/run/update thes
 
 # Linting
 
-Our CICD contains a linting stage that consists of `hadolint` and `shellcheck`. The GitHub action workflow files themselves are linted via `actionlint`.
+Our CICD contains a linting stage that consists of `hadolint`, `shellcheck`, and `black`. The GitHub action workflow files themselves are linted via `actionlint`.
 
 All linters used:
 * [hadolint](https://github.com/hadolint/hadolint) for Dockerfiles
 * [actionlint](https://github.com/rhysd/actionlint) for GitHub Actions
-* [shellcheck](https://github.com/koalaman/shellcheck) for bash scripts
-
+* [shellcheck](https://github.com/koalaman/shellcheck) for Bash scripts
+* [black](https://github.com/psf/black) for Python scripts
 
 # Automated Tests
 
