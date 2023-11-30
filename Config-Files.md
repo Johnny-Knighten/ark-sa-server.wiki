@@ -15,9 +15,9 @@ If you plan on managing your Configs yourself, set `MANUAL_CONFIG=True`, this wi
 
 When going this route you are responsible for creating/updating all config files yourself.
 
-## First Boot When `MANUAL_CONFIG=True`
+## First Boot With `MANUAL_CONFIG=True`, or If `GameUserSettings.ini` Is Missing
 
-There are a set of environment variables that will be used to generate the initial `GameUserSettings.ini`. These variables are essential for the server to behave as expected. After the first boot feel free to modify `GameUserSettings.ini` manually as you see fit, they will not be overwritten by environment variables in future boots; unless `GameUserSettings.ini` is missing from your container.
+There are a set of environment variables that will be used to generate `GameUserSettings.ini` if it is missing (like your first boot). These variables are essential for the server to behave as expected. After `GameUserSettings.ini` is generated feel free to manually update it as you see fit, they will not be overwritten by environment variables in future boots; unless `GameUserSettings.ini` is missing from your container.
 
 The variables used to generate the initial `GamueSerSettings.ini` are:
 * `SERVER_NAME`
