@@ -7,7 +7,7 @@ This container offers two primary ways to mange your configurations files.
 * Managing The Config Files Manually
 * Via Environment Variables
 
-**Note - You must pick one method and not mix and match.**
+**Note - Ideally you should pick one method and not mix and match, unless you aware of possible side effects. See below for more details.**
 
 # Managing The Config Files Manually
 
@@ -306,3 +306,10 @@ CONFIG_GameUserSettings_SLASH_Script_SLASH_Engine_DOT_GameSession_MaxPlayers=40
 * Right now only `/` and `.` are supported as special characters in the section name. If you need to use other special characters, it will require modifications to the script.
 * We do not supply any default values and do not use any form of templating. This gives the tool tons of flexibility, but we are depending on the ARK SA server to fill in the gaps. This needs to be monitored and if the ARK SA server changes, we may need to change the script and how ti operates. 
 * We only support making `ini` files in `/ark-server/server/ShooterGame/Saved/Config/WindowsServer`. If you need to support other files types or directories, we would need to overhaul all variables and the script.
+
+
+# Using Environment Variables Along With Manual Config File Management
+
+It is possible to use both methods, but you just need to be cautious about overwriting configs you are manually managing. The general rule is, you cannot manually manage any config file that has a `CONFIG_` variable associated with it. For example, you cannot manually manage `GameUserSettings.ini` if you have a variable like `CONFIG_GameUserSettings_Section_Variable=Value`. Any file that has an associated `CONFIG_` variable is regenerated and checked for changes every time the container restarts, which would overwrite any variable that doesn't have a `CONFIG_` set for it.
+
+If you are doing this, make sure to turn off `MANUAL_CONFIG` aka `MANUAL_CONFIG=False` which is its default value.
