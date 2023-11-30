@@ -68,16 +68,16 @@ Our core processes are:
     * Restarts server or launch updater depending on state
     * Will run when at container stop if configured, before closing Supervisord
  
-
-
 ## Process Flow
 
 
-If you want (and are familiar with the topic), you can kind of imagine our use of processes kind of like a finite state machine. For example, for schedule updates, the server uses this sequences of states (which are starting/stopping process): 
+If you want (and are familiar with the topic), you can kind of imagine our use of processes as a kind of finite state machine. At any point, only a single core processes is running. Certain events trigger a a flow between states. That is certain conditions causes some processes to start and stop, and we have specific rules that controls the flow.
 
+For instance, a scheduled update could be viewed as a transition of states trigged by a CRON event:
 ```
 SERVER_RUNNING > SERVER_STOP > UPDATER_START > UPDATER_STOPS > SERVER_RUNNING
 ```
+Below is a diagram that shows the general flow between the processes and the events that trigger the flow. Pay attention to arrows as they show the direction of the flow. Events with double arrows show a flow in both directions. For instance, on a scheduled backup: the server stops, launches the backup process, then launches the server again ( process A launches process B then stops, B runs then launches A and stops).
 
-![image](https://github.com/Johnny-Knighten/ark-sa-server/assets/145606193/42851eee-722a-4c33-8757-15e7211b6d8d)
+![image](https://github.com/Johnny-Knighten/ark-sa-server/assets/145606193/96686b0e-a7df-4765-b7de-6dbf5edcdedc)
 
