@@ -7,7 +7,7 @@ This container offers two primary ways to mange your configurations files.
 * Managing The Config Files Manually
 * Via Environment Variables
 
-**Note - Ideally you should pick one method and not mix and match, unless you aware of possible side effects. See below for more details.**
+**Note - Ideally you should pick one method and not mix and match, unless you aware of possible side effects. See [below](https://github.com/Johnny-Knighten/ark-sa-server/wiki/Config-Files#using-environment-variables-along-with-manual-config-file-management) for more details.**
 
 # Managing The Config Files Manually
 
@@ -310,6 +310,6 @@ CONFIG_GameUserSettings_SLASH_Script_SLASH_Engine_DOT_GameSession_MaxPlayers=40
 
 # Using Environment Variables Along With Manual Config File Management
 
-It is possible to use both methods, but you just need to be cautious about overwriting configs you are manually managing. The general rule is, you cannot manually manage any config file that has a `CONFIG_` variable associated with it. For example, you cannot manually manage `GameUserSettings.ini` if you have a variable like `CONFIG_GameUserSettings_Section_Variable=Value`. Any file that has an associated `CONFIG_` variable is regenerated and checked for changes every time the container restarts, which would overwrite any variable that doesn't have a `CONFIG_` set for it.
+It is possible to use both methods, but you just need to be cautious about overwriting configs you are manually managing. The general rule is, you cannot manually manage any config file that has a `CONFIG_` variable associated with it. For example, you cannot manually manage `GameUserSettings.ini` if you have a variable like `CONFIG_GameUserSettings_Section_Variable=Value`. Any file that has an associated `CONFIG_` variable is regenerated and checked for changes every time the container restarts, which would overwrite any variable that you manually set.
 
 If you are doing this, make sure to turn off `MANUAL_CONFIG` aka `MANUAL_CONFIG=False` which is its default value.
