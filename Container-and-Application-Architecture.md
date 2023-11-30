@@ -79,3 +79,4 @@ If you want (and are familiar with the topic), you can kind of imagine our use o
 SERVER_RUNNING > SERVER_STOP > UPDATER_START > UPDATER_STOPS > SERVER_RUNNING
 ```
 
+![image](https://github.com/Johnny-Knighten/ark-sa-server/assets/145606193/273c4552-0bf3-4b97-b700-185775975d9b)
