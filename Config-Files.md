@@ -4,12 +4,12 @@ Configuration files are primarily used to adjust game settings such as such as X
 
 This container offers two primary ways to mange your configurations files.
 
-* Managing The Config Files Yourself
+* Managing The Config Files Manually
 * Via Environment Variables
 
 **Note - You must pick one method and not mix and match.**
 
-# Managing The Config Files Directly
+# Managing The Config Files Manually
 
 If you plan on managing your Configs yourself, set `MANUAL_CONFIG=True`, this will skip all config file generation logic. The only time the config file generation will run when `MANUAL_CONFIG=True`, is during the first boot of the server container. This is done to ensure the container will always have a valid config for its initial boot.
 
