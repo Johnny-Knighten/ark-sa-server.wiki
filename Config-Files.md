@@ -1,4 +1,4 @@
-# About
+# Overview
 
 Configuration files are primarily used to adjust game settings such as such as XP/Gathering/Taming rates and player stats. The config files used by ARK SA are located in the `/ark-server/server/ShooterGame/Saved/Config/WindowsServer` directory inside the container. The primary file you will modify is `GameUserSettings.ini`.
 
@@ -7,50 +7,30 @@ This container offers two primary ways to mange your configurations files.
 * Managing The Config Files Yourself
 * Via Environment Variables
 
-**Note - Environment variables are the first class citizen in terms of configuration. Configuration defined with environment variables will always overwrite any config file you manually supply to the container.**
-
-## IMPORTANT - Special Configuration Environment Variables
-
-There are a set of environment variables that will always be used to update `GameUserSettings.ini`. These variables are essential for the server to behave as expected. If you supply a `GameUserSettings.ini` with values different than those specified in your environment variables they will be overwritten by the values of your environment variable. Always adjust these variables by changing the environment variables, it is not good enough to manually change them in the `GameUserSettings.ini` as they will always be overwritten.
-
-These special variables are:
-* `SERVER_NAME`
-* `SERVER_PASSWORD`
-* `ADMIN_PASSWORD`
-* `MAX_PLAYERS`
-* `ENABLE_PVE`
-* `ENABLE_RCON`
-* `RCON_PORT`
-
-### **Do Not Use Equivalent `CONFIG_` Variables To Control The Special Environment Variables**
-
-All of the variables listed about technically could be set using their matching `CONFIG_` based variable, **BUT DO NOT DO THIS**. The container converts the above variables into their respective `CONFIG_` during the container bootstrap. If you supply the the associated `CONFIG_` variable it will always be overwritten.
-
-
-Here is the required environment variables and their corresponding 
-* `SERVER_NAME`
-  * `CONFIG_GameUserSettings_SessionSettings_SessionName=`
-* `SERVER_PASSWORD`
-  * `CONFIG_GameUserSettings_ServerSettings_ServerPassword=`
-* `ADMIN_PASSWORD`
-  * `CONFIG_GameUserSettings_ServerSettings_ServerAdminPassword=`
-* `MAX_PLAYERS`
-  * `CONFIG_GameUserSettings_SLASH_Script_SLASH_Engine_DOT_GameSession_MaxPlayers=`
-* `ENABLE_PVE`
-  * `CONFIG_GameUserSettings_ServerSettings_ServerPVE=`
-* `ENABLE_RCON`
-  * `CONFIG_GameUserSettings_ServerSettings_RCONEnabled=`
-* `RCON_PORT`
-  * `CONFIG_GameUserSettings_ServerSettings_RCONPort=`
-
+**Note - You must pick one method and not mix and match.**
 
 # Managing The Config Files Directly
 
+If you plan on managing your Configs yourself, set `MANUAL_CONFIG=True`, this will skip all config file generation logic. The only time the config file generation will run when `MANUAL_CONFIG=True`, is during the first boot of the server container. This is done to ensure the container will always have a valid config for its initial boot.
+
 When going this route you are responsible for creating/updating all config files yourself.
 
-How you go about modifying these config files depends on how you want to handle your containers storage(aka volumes and mounts).
+## First Boot When `MANUAL_CONFIG=True`
+
+There are a set of environment variables that will be used to generate the initial `GameUserSettings.ini`. These variables are essential for the server to behave as expected. After the first boot feel free to modify `GameUserSettings.ini` manually as you see fit, they will not be overwritten by environment variables in future boots; unless `GameUserSettings.ini` is missing from your container.
+
+The variables used to generate the initial `GamueSerSettings.ini` are:
+* `SERVER_NAME`
+* `SERVER_PASSWORD`
+* `ADMIN_PASSWORD`
+* `MAX_PLAYERS`
+* `ENABLE_PVE`
+* `ENABLE_RCON`
+* `RCON_PORT`
 
 ## Container Storage Options
+
+How you go about modifying these config files depends on how you want to handle your containers storage(aka volumes and mounts).
 
 This container uses three different volumes, but the one where the config files are stored is the the `/ark-server/server` volume. All config files are stored in `/ark-server/server/ShooterGame/Saved/Config/WindowsServer`.
 
@@ -142,19 +122,38 @@ Note - Some of the environment variable settings will also be copied into the co
 
 You can manage your server's config files via environment variables. In the current implementation, any environment variable prefixed with `CONFIG_` will be used for config file generation. The data after the prefix will be used to specify the config file, the section, the variable, and then its value. You do not have to be exhaustive and define an environment variable for every single variable in the config file (unless you really do not use a single default value), the ARK SA dedicated server uses defaults for missing variables and will inject some of them directly into the `GameUserSettings.ini` file.
 
-The general environment variable template looks like this: `CONFIG_<config_file>_<section>_<variable>=<value>`. In `<config_file>` you do not need to specify the extension, all config files generated will be `.ini` files. The `<section>` part of the variable is the most complicated to setup, because sometimes sections will contains special characters like slashes and dots. In these cases you will need to replace the special characters (right now only `/` and `.` are supported) with special tokens. Specifically, `/` should be replaced with `_SLASH_` and `.` should be replaced with `_DOT_`. For example, if you wanted to set a variable in the `[/Script/Engine.GameUserSettings]` section, use this in the section section of the environment variable name: `_SLASH_Script_SLASH_Engine_DOT_GameUserSettings_`. Finally, the `<variable>` part of the variable is the name of the variable in the config file and the `<value>`  is the value you want to set the variable to.
+The general environment variable template looks like this: `CONFIG_<config_file>_<section>_<variable>=<value>`. In `<config_file>` you do not need to specify the extension, all config files generated will be `.ini` files. The `<section>` part of the variable is the most complicated to setup, because sometimes sections will contain special characters like slashes and dots. In these cases you will need to replace the special characters (right now only `/` and `.` are supported) with special tokens. Specifically, `/` should be replaced with `_SLASH_` and `.` should be replaced with `_DOT_`. For example, if you wanted to set a variable in the `[/Script/Engine.GameUserSettings]` section, use this in the "section" section of the environment variable name: `_SLASH_Script_SLASH_Engine_DOT_GameUserSettings_`. Finally, the `<variable>` part of the variable is the name of the variable in the config file and the `<value>` is the value you want to set the variable to.
+
+### **Do Not Use Equivalent `CONFIG_` Variables To Control A Set of Special Environment Variables**
+
+All of the variables listed below technically could be set using their matching `CONFIG_` based variable, **BUT DO NOT DO THIS**. The container converts the above variables into their respective `CONFIG_` during the container bootstrap. If you do it isn't the end of the world or will cause any major issue. If you supply the the associated `CONFIG_` variable it will always be overwritten.
+
+Here is the required environment variables and their corresponding (again don't use these):
+* `SERVER_NAME`
+  * `CONFIG_GameUserSettings_SessionSettings_SessionName=`
+* `SERVER_PASSWORD`
+  * `CONFIG_GameUserSettings_ServerSettings_ServerPassword=`
+* `ADMIN_PASSWORD`
+  * `CONFIG_GameUserSettings_ServerSettings_ServerAdminPassword=`
+* `MAX_PLAYERS`
+  * `CONFIG_GameUserSettings_SLASH_Script_SLASH_Engine_DOT_GameSession_MaxPlayers=`
+* `ENABLE_PVE`
+  * `CONFIG_GameUserSettings_ServerSettings_ServerPVE=`
+* `ENABLE_RCON`
+  * `CONFIG_GameUserSettings_ServerSettings_RCONEnabled=`
+* `RCON_PORT`
+  * `CONFIG_GameUserSettings_ServerSettings_RCONPort=`
 
 ## Things To Know/Do
 
 * Use exact spelling and exact capitalization for the config file, section, variable name, and value.
-* Changing the value of an `CONFIG_` will update the its target ConfigFile
-* If you change the Config File, Section, or Variable Name the original config entry will not be delete, but a new entry will be added
-  * Will require manual clean up of the uneedded old variables similar to the next bullet point
-* If you set a config via an `CONFIG_`, removing the `CONFIG_` doesn't delete it from the config file (at time of writing)
-  * If you remove the `CONFIG_` the old value will still be present in the config
-  * You need to do one of the following:
-    * Edit the config file manually and delete it, then on next server boot it will be update to the server default
-    * Keep the `CONFIG_` but set its value to the default value
+  * `ini`s typically are case-insensitive, this is just a best practice so it matches normal ARK SA `ini` configs
+* Changing the value of an `CONFIG_` will update its value
+* Changing the Config File, Section, or Variable Name will remove the original entry and replace it with the newly specified one
+  * If you don't need a config anymore just delete it and it will be removed from its `ini` file
+* If a config change is made that will modify an `ini` file, a backup will be made with the same file name just with `.backup#` appended
+  * There is no limit to the number of backups that will be made, so delete them as needed
+  * The backup with the highest # is the newest backup
 
 ## Examples
 
