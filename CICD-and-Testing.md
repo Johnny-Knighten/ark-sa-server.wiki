@@ -10,12 +10,6 @@ Check the [.github/workflows](https://github.com/Johnny-Knighten/ark-sa-server/t
 
 We have main releases which are based on the `main` branch and prereleases that are based on the `next` branch.
 
-# Local GitHub Actions For Testing
-
-The [cicd-test](https://github.com/Johnny-Knighten/ark-sa-server/tree/main/cicd-test) directory contains a collection of testing files to help verify this project's GitHub actions are valid. The `README.md` in that directory contains instructions on how they are setup and how to use them. Local execution is carried out using [nektos/act](https://github.com/nektos/act).
-
-If you make any modifications to our CICD pipeline please verify/run/update these tests as needed.
-
 # Linting
 
 Our CICD contains a linting stage that consists of `hadolint`, `shellcheck`, and `black`. The GitHub action workflow files themselves are linted via `actionlint`.
@@ -63,8 +57,4 @@ The unit tests are found [here](https://github.com/Johnny-Knighten/ark-sa-server
 We have two quasi end-to-end tests:
 * [config_file_generation_core.sh](https://github.com/Johnny-Knighten/ark-sa-server/blob/main/tests/config_file_generation_core.sh)
 * [config_file_generation_adv.sh](https://github.com/Johnny-Knighten/ark-sa-server/blob/main/tests/config_file_generation_adv.sh)
-
-## Missing Testing Needs
-
-We are mainly missing some real end-to-end tests. In the future we might investigate setting up a local GitHub action runner that will run in the ProxMox cluster that was used for performance testing. This would behave as an actual test environment that runs the full blown image and test against it. We may also explore keeping a server running for in game testing which would run the latest pre-release of the container.
 
