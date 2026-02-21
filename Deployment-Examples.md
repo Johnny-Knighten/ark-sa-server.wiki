@@ -64,17 +64,21 @@ services:
     image: johnnyknighten/ark-sa-server:latest
     restart: unless-stopped
     environment:
-      - ARK_SERVER_NAME="Simple ARK SA Server"
-      - ARK_SERVER_ADMIN_PASSWORD=secretpassword
+      - SERVER_NAME="Simple ARK SA Server"
+      - ADMIN_PASSWORD=secretpassword
     volumes:
-      - 'ark-files:/ark-server'
+      - 'ark-server:/ark-server/server'
+      - 'ark-backups:/ark-server/backups'
+      - 'ark-logs:/ark-server/logs'
     ports:
       - 7777:7777/udp
       - 7778:7778/udp
       - 27015:27015/udp
       - 27020:27020/tcp
 volumes:
-  ark-files:
+  ark-server:
+  ark-backups:
+  ark-logs:
 ```
 
 See the [deployment-examples\docker-compose](https://github.com/Johnny-Knighten/ark-sa-server/tree/main/deployment-examples/docker-compose) folder for more docker compose examples.
